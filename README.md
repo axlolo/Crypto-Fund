@@ -1,6 +1,6 @@
 # Permissioned Tokenized Fund
 
-A small Solidity system that works like a tokenized money market fund. Only approved wallets can hold shares, and investors subscribe and redeem at a published NAV (net asset value per share) rather than at a market price.
+A small Solidity system that works like a tokenized money market fund. Only approved wallets can hold shares, and investors subscribe and redeem at a published NAV rather than at a market price.
 
 This is a learning project. It is not a real fund, it has not been audited, and it does no real identity verification. The allowlist is managed by hand and USDC is mocked on testnets.
 
