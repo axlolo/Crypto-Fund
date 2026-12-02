@@ -61,7 +61,7 @@ contract Deploy is Script {
                 initialNav: 1e18,
                 maxDeviationBps: uint16(vm.envOr("MAX_NAV_DEVIATION_BPS", uint256(200))),
                 maxNavAge: uint32(vm.envOr("MAX_NAV_AGE", uint256(1 days))),
-                minNavUpdateInterval: uint32(vm.envOr("MIN_NAV_INTERVAL", uint256(30)))
+                minNavUpdateInterval: uint32(vm.envOr("MIN_NAV_INTERVAL", uint256(1 hours)))
             })
         );
 
