@@ -165,9 +165,16 @@ RPC_URL=$BASE_SEPOLIA_RPC_URL OPS_KEY=... ALICE_KEY=... BOB_KEY=... ./script/dem
 
 ### Deployments
 
-| Network | Contracts |
+Base Sepolia (chain 84532). Source is verified on Basescan, and the demo above has been run against this deployment, so the Fund's transaction history shows a full subscribe, NAV update and redeem cycle.
+
+| Contract | Address |
 |---|---|
-| Base Sepolia | not deployed yet |
+| Fund | [`0x623FFE7082e530267d88D78A58C70Afdb422a8E4`](https://sepolia.basescan.org/address/0x623FFE7082e530267d88D78A58C70Afdb422a8E4) |
+| FundToken (dMMF) | [`0x59D041D32E594Df7D1746E0D6CF7382Ed1a7a805`](https://sepolia.basescan.org/address/0x59D041D32E594Df7D1746E0D6CF7382Ed1a7a805) |
+| InvestorRegistry | [`0x40D2E1D41Ee26b937218a1D2B37830CB9304bD20`](https://sepolia.basescan.org/address/0x40D2E1D41Ee26b937218a1D2B37830CB9304bD20) |
+| MockUSDC | [`0xE935D14C9F926BE769cEB805EE47a32dF050f091`](https://sepolia.basescan.org/address/0xE935D14C9F926BE769cEB805EE47a32dF050f091) |
+
+On this testnet deployment one operator wallet holds every role and NAV updates are allowed every 30 seconds, both to keep the demo short. The full list of role holders is in `deployments/84532.json`.
 
 ### Capped mainnet demo
 
