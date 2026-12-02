@@ -34,8 +34,8 @@ contract FundTokenTest is Test {
         vm.stopPrank();
 
         vm.startPrank(compliance);
-        registry.setInvestor(alice, "US", uint64(block.timestamp + 365 days));
-        registry.setInvestor(bob, "GB", uint64(block.timestamp + 365 days));
+        registry.setInvestor(alice, "US", uint64(vm.getBlockTimestamp() + 365 days));
+        registry.setInvestor(bob, "GB", uint64(vm.getBlockTimestamp() + 365 days));
         registry.setInvestor(address(this), "XX", type(uint64).max);
         vm.stopPrank();
 
@@ -82,10 +82,10 @@ contract FundTokenTest is Test {
     }
 
     function test_RevertWhen_SenderApprovalExpired() public {
-        vm.warp(block.timestamp + 365 days);
+        vm.warp(vm.getBlockTimestamp() + 365 days);
         // Bob's approval was set at the same time, so renew him to isolate alice.
         vm.prank(compliance);
-        registry.setInvestor(bob, "GB", uint64(block.timestamp + 1 days));
+        registry.setInvestor(bob, "GB", uint64(vm.getBlockTimestamp() + 1 days));
 
         vm.prank(alice);
         vm.expectRevert(abi.encodeWithSelector(FundToken.NotVerified.selector, alice));
@@ -93,9 +93,9 @@ contract FundTokenTest is Test {
     }
 
     function test_RevertWhen_ReceiverApprovalExpired() public {
-        vm.warp(block.timestamp + 365 days);
+        vm.warp(vm.getBlockTimestamp() + 365 days);
         vm.prank(compliance);
-        registry.setInvestor(alice, "US", uint64(block.timestamp + 1 days));
+        registry.setInvestor(alice, "US", uint64(vm.getBlockTimestamp() + 1 days));
 
         vm.prank(alice);
         vm.expectRevert(abi.encodeWithSelector(FundToken.NotVerified.selector, bob));

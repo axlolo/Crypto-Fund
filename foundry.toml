@@ -34,3 +34,13 @@ base = { key = "${ETHERSCAN_API_KEY}", chain = 8453 }
 
 [fmt]
 line_length = 110
+
+[lint]
+# block-timestamp: NAV age and approval expiry are measured in hours and days. A
+#   validator nudging the timestamp by a few seconds doesn't change any outcome.
+# calls-loop / require-revert-in-loop: `Fund.process` settles a batch atomically on
+#   purpose. Any bad request should make the whole call revert so the transfer agent
+#   can `reject` it and resubmit.
+# missing-events-arithmetic: every accounting change is covered by a Requested,
+#   Processed, Cancelled or Rejected event that carries the amounts.
+exclude_lints = ["block-timestamp", "calls-loop", "require-revert-in-loop", "missing-events-arithmetic"]

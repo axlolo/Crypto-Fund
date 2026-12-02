@@ -24,7 +24,7 @@ contract InvestorRegistryTest is Test {
     }
 
     function test_SetInvestorVerifiesAndStoresFields() public {
-        uint64 expiry = uint64(block.timestamp + 365 days);
+        uint64 expiry = uint64(vm.getBlockTimestamp() + 365 days);
         vm.prank(compliance);
         registry.setInvestor(alice, "US", expiry);
 
@@ -36,7 +36,7 @@ contract InvestorRegistryTest is Test {
     }
 
     function test_ApprovalLapsesAtExpiry() public {
-        uint64 expiry = uint64(block.timestamp + 30 days);
+        uint64 expiry = uint64(vm.getBlockTimestamp() + 30 days);
         vm.prank(compliance);
         registry.setInvestor(alice, "US", expiry);
 
@@ -48,7 +48,7 @@ contract InvestorRegistryTest is Test {
 
     function test_RevokeRemovesApproval() public {
         vm.startPrank(compliance);
-        registry.setInvestor(alice, "US", uint64(block.timestamp + 30 days));
+        registry.setInvestor(alice, "US", uint64(vm.getBlockTimestamp() + 30 days));
         registry.revokeInvestor(alice);
         vm.stopPrank();
 
@@ -56,7 +56,7 @@ contract InvestorRegistryTest is Test {
     }
 
     function test_RevertWhen_ExpiryNotInFuture() public {
-        uint64 nowTs = uint64(block.timestamp);
+        uint64 nowTs = uint64(vm.getBlockTimestamp());
         vm.prank(compliance);
         vm.expectRevert(abi.encodeWithSelector(InvestorRegistry.ExpiryNotInFuture.selector, nowTs));
         registry.setInvestor(alice, "US", nowTs);
@@ -65,7 +65,7 @@ contract InvestorRegistryTest is Test {
     function test_RevertWhen_ZeroAddress() public {
         vm.prank(compliance);
         vm.expectRevert(InvestorRegistry.ZeroAddress.selector);
-        registry.setInvestor(address(0), "US", uint64(block.timestamp + 1));
+        registry.setInvestor(address(0), "US", uint64(vm.getBlockTimestamp() + 1));
     }
 
     function test_RevertWhen_CallerLacksComplianceRole() public {
@@ -77,7 +77,7 @@ contract InvestorRegistryTest is Test {
         vm.expectRevert(
             abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, admin, role)
         );
-        registry.setInvestor(alice, "US", uint64(block.timestamp + 1));
+        registry.setInvestor(alice, "US", uint64(vm.getBlockTimestamp() + 1));
 
         vm.prank(alice);
         vm.expectRevert(
