@@ -1,0 +1,11 @@
+# Foundry
+out/
+cache/
+broadcast/*/31337/
+broadcast/**/dry-run/
+
+# Local deployments (anvil). Testnet/mainnet deployment files are committed.
+deployments/31337.json
+
+.env
+.DS_Store
